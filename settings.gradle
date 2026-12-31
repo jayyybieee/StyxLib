@@ -1,0 +1,18 @@
+pluginManagement {
+    repositories {
+        maven {
+            url = 'https://maven.fabricmc.net/'
+            content {
+                includeGroup 'fabric-loom'
+                includeGroup 'net.fabricmc'
+                includeGroup 'net.fabricmc.unpick'
+            }
+        }
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+rootProject.name = 'styxlib'
+include 'neoforge', 'fabric'

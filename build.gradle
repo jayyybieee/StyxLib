@@ -1,0 +1,25 @@
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+
+    group = 'io.github.jayyybieee.styxlib'
+    base.archivesName = "styxlib-${name}-${minecraft_version}"
+    java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+    java.withSourcesJar()
+
+    tasks.withType(Jar).configureEach {
+        from(rootProject.files('LICENSE', 'TEMPLATE_LICENSE.txt')) { into 'META-INF' }
+    }
+
+    sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
+    sourceSets.test.java.srcDir rootProject.file('common/src/test/java')
+    tasks.named('test') { enabled = false }
+
+    tasks.register('verifySimulation', JavaExec) {
+        dependsOn tasks.named('testClasses')
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = 'io.github.jayyybieee.styxlib.api.SimulationChecks'
+    }
+
+    tasks.named('check') { dependsOn tasks.named('verifySimulation') }
+}

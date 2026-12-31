@@ -1,0 +1,44 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = '1.0.0'
+
+neoForge {
+    version = neo_version
+    parchment {
+        minecraftVersion = minecraft_version
+        mappingsVersion = '2024.11.17'
+    }
+    mods {
+        styxlib { sourceSet(sourceSets.main) }
+    }
+}
+
+def metadata = [
+    version: version.toString(),
+    minecraft_version: minecraft_version,
+    neo_version: neo_version
+]
+tasks.named('processResources', ProcessResources) {
+    inputs.properties metadata
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(metadata)
+    }
+}
+
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = base.archivesName.get()
+            from components.java
+        }
+        register('legacy', MavenPublication) {
+            artifactId = 'styxlib'
+            from components.java
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "styxlib",
+  "version": "${version}",
+  "name": "StyxLib",
+  "description": "Reusable in-world interaction and simulation systems.",
+  "license": "MIT",
+  "contact": {
+    "homepage": "https://github.com/jayyybieee/StyxLib"
+  },
+  "environment": "*",
+  "depends": {
+    "minecraft": "=${minecraft_version}",
+    "java": ">=21",
+    "fabricloader": ">=${fabric_loader_version}"
+  }
+}
