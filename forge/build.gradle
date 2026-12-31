@@ -1,0 +1,59 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+group = 'io.github.jayyybieee.styxlib'
+version = '1.1.0'
+base.archivesName = "styxlib-forge-${minecraft_version}"
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java.withSourcesJar()
+
+tasks.withType(Jar).configureEach {
+    from(rootProject.files('LICENSE', 'TEMPLATE_LICENSE.txt')) { into 'META-INF' }
+}
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
+sourceSets.test.java.srcDir rootProject.file('common/src/test/java')
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+
+tasks.named('processResources', ProcessResources) {
+    def metadata = [version: version.toString(), minecraft_version: minecraft_version, forge_version: forge_version]
+    inputs.properties metadata
+    filesMatching('META-INF/mods.toml') { expand metadata }
+}
+
+tasks.named('jar', Jar) { finalizedBy 'reobfJar' }
+
+tasks.named('test') { enabled = false }
+tasks.register('verifySimulation', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'io.github.jayyybieee.styxlib.api.SimulationChecks'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+tasks.named('check') { dependsOn tasks.named('verifySimulation') }
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = base.archivesName.get()
+            artifact tasks.named('jar')
+            artifact tasks.named('sourcesJar')
+        }
+    }
+}
+
+tasks.withType(AbstractPublishToMaven).configureEach { dependsOn 'reobfJar' }

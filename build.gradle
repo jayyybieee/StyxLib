@@ -1,0 +1,4 @@
+plugins { id 'base' }
+
+tasks.named('build') { dependsOn ':forge:build' }
+tasks.named('check') { dependsOn ':forge:check' }
