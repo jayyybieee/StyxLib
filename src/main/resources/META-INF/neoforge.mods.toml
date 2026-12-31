@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="styxlib"
+version="${version}"
+displayName="StyxLib"
+displayURL="https://github.com/jayyybieee/StyxLib"
+description="Reusable in-world interaction and simulation systems."
+
+[[dependencies.styxlib]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.styxlib]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
